@@ -164,5 +164,49 @@ export async function registerRoutes(
     res.json(stats);
   });
 
+  // --- Planning ---
+  app.get(api.planning.assessments.list.path, async (req, res) => {
+    const assessments = await storage.getNeedAssessments();
+    res.json(assessments);
+  });
+
+  app.post(api.planning.assessments.create.path, async (req, res) => {
+    try {
+      const input = api.planning.assessments.create.input.parse(req.body);
+      const assessment = await storage.createNeedAssessment(input);
+      res.status(201).json(assessment);
+    } catch (err) {
+      res.status(400).json({ message: "Invalid input" });
+    }
+  });
+
+  app.get(api.planning.requests.list.path, async (req, res) => {
+    const requests = await storage.getAssetRequests();
+    res.json(requests);
+  });
+
+  app.post(api.planning.requests.create.path, async (req, res) => {
+    try {
+      const input = api.planning.requests.create.input.parse(req.body);
+      const request = await storage.createAssetRequest(input);
+      res.status(201).json(request);
+    } catch (err) {
+      res.status(400).json({ message: "Invalid input" });
+    }
+  });
+
+  app.post(api.planning.requests.bulk.path, async (req, res) => {
+    try {
+      const inputs = api.planning.requests.bulk.input.parse(req.body);
+      const results = [];
+      for (const input of inputs) {
+        results.push(await storage.createAssetRequest(input));
+      }
+      res.status(201).json(results);
+    } catch (err) {
+      res.status(400).json({ message: "Invalid input" });
+    }
+  });
+
   return httpServer;
 }

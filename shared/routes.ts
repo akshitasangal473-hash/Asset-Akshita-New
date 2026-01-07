@@ -10,6 +10,8 @@ import {
   insertStatusSchema,
   insertSubCategorySchema,
   insertSupplierSchema,
+  insertNeedAssessmentSchema,
+  insertAssetRequestSchema,
   assets,
   assetTypes,
   categories,
@@ -19,7 +21,9 @@ import {
   models,
   statuses,
   subCategories,
-  suppliers
+  suppliers,
+  needAssessments,
+  assetRequests
 } from './schema';
 
 export const errorSchemas = {
@@ -144,6 +148,19 @@ export const api = {
       path: '/api/assets/:id/lost-stolen',
       input: z.object({ details: z.string(), type: z.enum(['lost', 'stolen']) }),
       responses: { 200: z.custom<typeof assets.$inferSelect>() },
+    },
+  },
+
+  // --- Planning & Request Endpoints ---
+  planning: {
+    assessments: {
+      list: { method: 'GET' as const, path: '/api/planning/assessments', responses: { 200: listResponse(z.custom<typeof needAssessments.$inferSelect>()) } },
+      create: { method: 'POST' as const, path: '/api/planning/assessments', input: insertNeedAssessmentSchema, responses: { 201: z.custom<typeof needAssessments.$inferSelect>() } },
+    },
+    requests: {
+      list: { method: 'GET' as const, path: '/api/planning/requests', responses: { 200: listResponse(z.custom<typeof assetRequests.$inferSelect>()) } },
+      create: { method: 'POST' as const, path: '/api/planning/requests', input: insertAssetRequestSchema, responses: { 201: z.custom<typeof assetRequests.$inferSelect>() } },
+      bulk: { method: 'POST' as const, path: '/api/planning/requests/bulk', input: z.array(insertAssetRequestSchema), responses: { 201: listResponse(z.custom<typeof assetRequests.$inferSelect>()) } },
     },
   },
   

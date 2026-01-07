@@ -59,6 +59,30 @@ export const statuses = pgTable("statuses", {
   color: text("color").default("#000000"),
 });
 
+// --- NEW: Planning & Request Tables ---
+
+export const needAssessments = pgTable("need_assessments", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description"),
+  departmentId: integer("department_id").references(() => departments.id),
+  priority: text("priority").notNull().default("medium"), // low, medium, high
+  status: text("status").notNull().default("draft"), // draft, submitted, approved, rejected
+  requestedDate: timestamp("requested_date").defaultNow(),
+});
+
+export const assetRequests = pgTable("asset_requests", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description"),
+  assetTypeId: integer("asset_type_id").references(() => assetTypes.id),
+  quantity: integer("quantity").notNull().default(1),
+  status: text("status").notNull().default("pending"), // pending, partial, completed, cancelled
+  priority: text("priority").notNull().default("medium"),
+  requestedBy: text("requested_by"),
+  requestedDate: timestamp("requested_date").defaultNow(),
+});
+
 // Main Asset Table
 export const assets = pgTable("assets", {
   id: serial("id").primaryKey(),
@@ -111,6 +135,8 @@ export const insertSupplierSchema = createInsertSchema(suppliers);
 export const insertStatusSchema = createInsertSchema(statuses);
 export const insertAssetSchema = createInsertSchema(assets);
 export const insertAssetHistorySchema = createInsertSchema(assetHistory);
+export const insertNeedAssessmentSchema = createInsertSchema(needAssessments);
+export const insertAssetRequestSchema = createInsertSchema(assetRequests);
 
 // Types
 export type AssetType = typeof assetTypes.$inferSelect;
@@ -124,3 +150,5 @@ export type Supplier = typeof suppliers.$inferSelect;
 export type Status = typeof statuses.$inferSelect;
 export type Asset = typeof assets.$inferSelect;
 export type AssetHistory = typeof assetHistory.$inferSelect;
+export type NeedAssessment = typeof needAssessments.$inferSelect;
+export type AssetRequest = typeof assetRequests.$inferSelect;

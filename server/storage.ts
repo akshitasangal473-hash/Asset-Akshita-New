@@ -64,6 +64,12 @@ export interface IStorage {
     byType: Record<string, number>;
     recentActivity: any[];
   }>;
+
+  // Planning
+  getNeedAssessments(): Promise<NeedAssessment[]>;
+  createNeedAssessment(item: InsertNeedAssessment): Promise<NeedAssessment>;
+  getAssetRequests(): Promise<AssetRequest[]>;
+  createAssetRequest(item: InsertAssetRequest): Promise<AssetRequest>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -238,6 +244,22 @@ export class DatabaseStorage implements IStorage {
         date: h.date ? new Date(h.date).toISOString() : new Date().toISOString(),
       }))
     };
+  }
+
+  // Planning Implementation
+  async getNeedAssessments(): Promise<NeedAssessment[]> {
+    return await db.select().from(needAssessments);
+  }
+  async createNeedAssessment(item: InsertNeedAssessment): Promise<NeedAssessment> {
+    const [result] = await db.insert(needAssessments).values(item).returning();
+    return result;
+  }
+  async getAssetRequests(): Promise<AssetRequest[]> {
+    return await db.select().from(assetRequests);
+  }
+  async createAssetRequest(item: InsertAssetRequest): Promise<AssetRequest> {
+    const [result] = await db.insert(assetRequests).values(item).returning();
+    return result;
   }
 }
 

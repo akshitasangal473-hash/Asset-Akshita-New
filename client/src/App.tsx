@@ -8,6 +8,8 @@ import Dashboard from "@/pages/Dashboard";
 import AssetList from "@/pages/AssetList";
 import CreateAsset from "@/pages/CreateAsset";
 import AssetMaster from "@/pages/AssetMaster";
+import NeedAssessment from "@/pages/NeedAssessment";
+import AssetRequest from "@/pages/AssetRequest";
 import GenericMasterData from "@/pages/GenericMasterData";
 import { 
   useAssetTypes, 
@@ -39,6 +41,8 @@ function Router() {
       <Route path="/assets/list" component={AssetList} />
       <Route path="/assets/create" component={CreateAsset} />
       <Route path="/master" component={AssetMaster} />
+      <Route path="/planning/assessment" component={NeedAssessment} />
+      <Route path="/planning/request" component={AssetRequest} />
       
       {/* Master Data Routes using Generic Page */}
       <Route path="/master/asset-type">

@@ -18,7 +18,9 @@ import {
   Truck,
   ChevronDown,
   ChevronRight,
-  Monitor
+  Monitor,
+  ClipboardList,
+  Send
 } from "lucide-react";
 import { useState } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -47,6 +49,7 @@ function SidebarItem({ href, icon: Icon, label }: SidebarItemProps) {
 export function Sidebar() {
   const [isMasterOpen, setIsMasterOpen] = useState(true);
   const [isAssetsOpen, setIsAssetsOpen] = useState(true);
+  const [isPlanningOpen, setIsPlanningOpen] = useState(true);
 
   return (
     <aside className="w-64 bg-[hsl(var(--sidebar-bg))] text-[hsl(var(--sidebar-fg))] h-screen flex flex-col fixed left-0 top-0 z-50 border-r border-white/10 shadow-2xl">
@@ -68,6 +71,23 @@ export function Sidebar() {
           <h3 className="text-xs font-semibold text-blue-200/40 uppercase tracking-wider mb-2 px-3">Overview</h3>
           <SidebarItem href="/" icon={LayoutDashboard} label="Dashboard" />
         </div>
+
+        {/* Planning Group */}
+        <Collapsible open={isPlanningOpen} onOpenChange={setIsPlanningOpen} className="space-y-1">
+          <div className="flex items-center justify-between px-3 mb-2">
+             <h3 className="text-xs font-semibold text-blue-200/40 uppercase tracking-wider">Planning</h3>
+             <CollapsibleTrigger asChild>
+               <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-white/10 text-blue-200/40">
+                 {isPlanningOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+               </Button>
+             </CollapsibleTrigger>
+          </div>
+          
+          <CollapsibleContent className="space-y-1 pl-2">
+            <SidebarItem href="/planning/assessment" icon={ClipboardList} label="Need Assessment" />
+            <SidebarItem href="/planning/request" icon={Send} label="Asset Request" />
+          </CollapsibleContent>
+        </Collapsible>
 
         {/* Asset Master Dashboard */}
         <div>

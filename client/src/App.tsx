@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/Dashboard";
 import AssetList from "@/pages/AssetList";
 import CreateAsset from "@/pages/CreateAsset";
+import AssetMaster from "@/pages/AssetMaster";
 import GenericMasterData from "@/pages/GenericMasterData";
 import { 
   useAssetTypes, 
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/assets/list" component={AssetList} />
       <Route path="/assets/create" component={CreateAsset} />
+      <Route path="/master" component={AssetMaster} />
       
       {/* Master Data Routes using Generic Page */}
       <Route path="/master/asset-type">

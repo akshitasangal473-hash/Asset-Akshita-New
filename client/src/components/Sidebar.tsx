@@ -81,6 +81,7 @@ export function Sidebar() {
           </div>
           
           <CollapsibleContent className="space-y-1 pl-2">
+            <SidebarItem href="/master" icon={LayoutDashboard} label="Master Dashboard" />
             <SidebarItem href="/master/asset-type" icon={Tag} label="Asset Type" />
             <SidebarItem href="/master/category" icon={Layers} label="Category" />
             <SidebarItem href="/master/sub-category" icon={Box} label="Sub Category" />

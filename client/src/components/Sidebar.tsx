@@ -69,30 +69,13 @@ export function Sidebar() {
           <SidebarItem href="/" icon={LayoutDashboard} label="Dashboard" />
         </div>
 
-        {/* Asset Master Group */}
-        <Collapsible open={isMasterOpen} onOpenChange={setIsMasterOpen} className="space-y-1">
-          <div className="flex items-center justify-between px-3 mb-2">
-             <h3 className="text-xs font-semibold text-blue-200/40 uppercase tracking-wider">Asset Master</h3>
-             <CollapsibleTrigger asChild>
-               <Button variant="ghost" size="sm" className="h-6 w-6 p-0 hover:bg-white/10 text-blue-200/40">
-                 {isMasterOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-               </Button>
-             </CollapsibleTrigger>
-          </div>
-          
-          <CollapsibleContent className="space-y-1 pl-2">
-            <SidebarItem href="/master" icon={LayoutDashboard} label="Master Dashboard" />
-            <SidebarItem href="/master/asset-type" icon={Tag} label="Asset Type" />
-            <SidebarItem href="/master/category" icon={Layers} label="Category" />
-            <SidebarItem href="/master/sub-category" icon={Box} label="Sub Category" />
-            <SidebarItem href="/master/department" icon={Building2} label="Department" />
-            <SidebarItem href="/master/location" icon={MapPin} label="Location" />
-            <SidebarItem href="/master/make" icon={Settings} label="Make" />
-            <SidebarItem href="/master/model" icon={Box} label="Model" />
-            <SidebarItem href="/master/supplier" icon={Truck} label="Supplier" />
-            <SidebarItem href="/master/status" icon={Tag} label="Status" />
-          </CollapsibleContent>
-        </Collapsible>
+        {/* Asset Master Dashboard */}
+        <div>
+          <h3 className="text-xs font-semibold text-blue-200/40 uppercase tracking-wider mb-2 px-3">Configuration</h3>
+          <SidebarItem href="/master" icon={Database} label="Asset Master" />
+        </div>
+
+        {/* Assets Operations Group */}
 
         {/* Assets Operations Group */}
         <Collapsible open={isAssetsOpen} onOpenChange={setIsAssetsOpen} className="space-y-1">

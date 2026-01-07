@@ -5,7 +5,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useAssetTypes, useCategories, useSubCategories, useDepartments, useLocations, useMakes, useModels, useSuppliers, useStatuses, useCreateAsset } from "@/hooks/use-assets";
+import { useCreateAsset } from "@/hooks/use-assets";
+import { useAssetTypes, useCategories, useSubCategories, useDepartments, useLocations, useMakes, useModels, useSuppliers, useStatuses } from "@/hooks/use-master-data";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertAssetSchema } from "@shared/schema";

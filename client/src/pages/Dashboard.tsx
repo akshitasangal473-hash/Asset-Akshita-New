@@ -3,7 +3,7 @@ import { useDashboardStats } from "@/hooks/use-assets";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts";
-import { Box, DollarSign, Activity, AlertTriangle, MonitorCheck, TrendingUp } from "lucide-react";
+import { Box, DollarSign, Activity, AlertTriangle, MonitorCheck, TrendingUp, TrendingDown } from "lucide-react";
 
 // Professional color palette for charts
 const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
